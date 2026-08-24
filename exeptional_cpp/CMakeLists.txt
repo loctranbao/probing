@@ -1,5 +1,15 @@
 cmake_minimum_required(VERSION 3.10.0)
 project(exeptional_cpp VERSION 0.1.0 LANGUAGES C CXX)
 
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(item01 item01.cpp)
+add_executable(item02 item02.cpp)
+add_executable(item04 item04.cpp)
+add_executable(item08 item08.cpp)
+add_executable(item12 item12.cpp)
+add_executable(item14 item14.cpp)
+add_executable(item21 item21.cpp)
 add_executable(item31 item31.cpp)
 add_executable(item34 item34.cpp)

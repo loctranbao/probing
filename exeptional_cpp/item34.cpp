@@ -3,12 +3,20 @@
 
 namespace N {
     class C {};
-
-}  // namespace N
-
 int operator+(int i, N::C) {
     return i + 1;
-}
+}    
+}  // namespace N
+
+// int operator+(int i, N::C) {
+//     return i + 1;
+// }
+
+/// -> this will cause following build error because operator+ does not supply with N::C
+/// and compiler will find another one and in the first scope that compiler found operator+ it complain that no operator+ match the one used in std::accumulate
+
+/// put operator+ inside namespace N help because now knoenig lookup compiler will find suitable operator+ in Namespace N first and found the valid one
+
 // [build] In file included from /usr/include/c++/13/numeric:62,
 // [build]                  from /usr/include/x86_64-linux-gnu/c++/13/bits/stdc++.h:58,
 // [build]                  from /home/chenlog/programming/github/probing/exeptional_cpp/item34.cpp:1:
@@ -120,7 +128,7 @@ int operator+(int i, N::C) {
 // [build] /usr/include/c++/13/bits/basic_string.h:3695:5: note:   template argument deduction/substitution failed:
 // [build] /usr/include/c++/13/bits/stl_numeric.h:141:46: note:   mismatched types ‘std::__cxx11::basic_string<_CharT, _Traits, _Allocator>’ and ‘int’
 // [build]   141 |         __init = _GLIBCXX_MOVE_IF_20(__init) + *__first;
-// [build]       |                      
+// [build]       |
 
 int main() {
 
