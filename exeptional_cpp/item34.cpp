@@ -3,9 +3,9 @@
 
 namespace N {
     class C {};
-int operator+(int i, N::C) {
-    return i + 1;
-}    
+    int operator+(int i, N::C) {
+        return i + 1;
+    }
 }  // namespace N
 
 // int operator+(int i, N::C) {
