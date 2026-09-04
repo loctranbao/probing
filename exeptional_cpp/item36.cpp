@@ -2,7 +2,7 @@
 
 class B {
    public:
-    virtual ~B() {};
+    virtual ~B(){};
     void operator delete(void*, size_t) noexcept {};
     void operator delete[](void*, size_t) noexcept {};
     void f(void*, size_t) noexcept {};
@@ -22,22 +22,18 @@ PMF p1 = &B::f;
 
 class X {
    public:
-    void* operator new(size_t s, int)  {
-        return ::operator new(s);
-    }
+    void* operator new(size_t s, int) { return ::operator new(s); }
 
     // allocate memory -> construct X -> place X into allocated memory
-    // but if exception happen when constructing X 
+    // but if exception happen when constructing X
     // compiler try to find corresponding operator delete but can not find so leak occurs
-    // because X does not defined operator delete(void*, int) 
+    // because X does not defined operator delete(void*, int)
 };
-
-
 
 class SharedMemory {
    public:
-    static void* Allocate(size_t s) { 
-        // return OsSpecificSharedMemAllocation(s); 
+    static void* Allocate(size_t s) {
+        // return OsSpecificSharedMemAllocation(s);
     }
     static void Deallocate(void* p, int i = 0) {
         // OsSpecificSharedMemDeallocation(p, i);
@@ -46,9 +42,7 @@ class SharedMemory {
 
 class Y {
    public:
-    void* operator new(size_t s, SharedMemory& m)  {
-        return m.Allocate(s);
-    }
+    void* operator new(size_t s, SharedMemory& m) { return m.Allocate(s); }
     // again same problem as X
     // exception occurs at Y::Y then no corresponding operator delete so leak occurs
     // operator new(size_t s, SharedMemory& m) is not defined
@@ -59,20 +53,17 @@ class Y {
     }
 };
 
-
-
 void operator delete(void* p) throw() {
     SharedMemory::Deallocate(p);
 }
 // this help with the case delete pY (pY is a pointer to Y)
 // but dangerous error because it will call event for pointer allocated by default operator new
-// which is allocated on heap -> crash 
+// which is allocated on heap -> crash
 
 void operator delete(void* p, std::nothrow_t&) throw() {
     SharedMemory::Deallocate(p);
 }
 // same but for pointer create via new (nothrow) Y
-
 
 int main() {
 
