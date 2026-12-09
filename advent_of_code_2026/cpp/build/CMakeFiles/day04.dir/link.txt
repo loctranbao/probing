@@ -1,0 +1,1 @@
+/usr/bin/g++-16 -g -Wl,--dependency-file=CMakeFiles/day04.dir/link.d CMakeFiles/day04.dir/day04.cpp.o -o day04
